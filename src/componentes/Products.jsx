@@ -32,7 +32,14 @@ const Products = ()=>{
         setCart(newCart);
         //acá podría detallar el producto si en vez de recibir code recibiera
         //product, después lo agrego.
-        setMessage("Producto eliminado")
+
+
+        if (newCart.lenght === 0){
+            setMessage("") //acá evito que se renderice "prod eliminado" cuando se borran todos
+        }
+        else{
+            setMessage("Producto eliminado")
+        }       
 
     }
 
@@ -47,7 +54,7 @@ const Products = ()=>{
                 <ProductCard key={obj.code} product={obj} onAdd={addToCart} />
             ))
         }
-
+        
         <section>
             <h2>Carrito</h2>
             {
@@ -77,7 +84,13 @@ const Products = ()=>{
     </>
     )
 
-    //hay que seguir el map de la linea 54 <-------------------------------
+    /*
+    respecto a "{message && <p>{message}</p>}"
+    Es como una forma práctica de renderizar con el operador &&
+    Es false solamente si message vale "", es decir, false.
+    */
+
+
     //el total tiene q calcular el total
     //EL BOTON DE COMOPRAR TIENE QUE VACIAR EL CARRITO
 
