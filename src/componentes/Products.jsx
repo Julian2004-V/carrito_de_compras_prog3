@@ -8,7 +8,7 @@ const Products = ()=>{
     const [cart, setCart] = useState([]); //cart inicia como arreglo vacio
 
     //estado para los mensajes
-    const [message, setMessage] = useState("");
+    const [message, setMessage] = useState("Carrito vacío");
 
     const addToCart = (product)=>{
         //la constante va a tener, o el valor que se pase (porque encontro uno igual) o nada (array vacio, que seria como un false)
@@ -34,15 +34,24 @@ const Products = ()=>{
         //product, después lo agrego.
 
 
-        if (newCart.lenght === 0){
-            setMessage("") //acá evito que se renderice "prod eliminado" cuando se borran todos
+        if (newCart.length === 0){
+            setMessage("Carrito vacío") //acá evito que se renderice "prod eliminado" cuando se borran todos.
         }
         else{
             setMessage("Producto eliminado")
         }       
-
     }
 
+    //para acumular los valores de los productos en el carrito
+    const total = cart.reduce((acumulador, prod) =>{
+        return acumulador + prod.price,0
+    }, 0)
+
+    //para manejar el evento de compra (solo borra el carrito)
+    const handleBuy = () =>{
+        setCart([]);
+        setMessage("Compra realizada");
+    }
 
     //RETORNO
     return(
@@ -65,7 +74,7 @@ const Products = ()=>{
                 <ul>
                     {cart.map( (prod) =>(
                         <li
-                            Key={prod.code}>
+                            key={prod.code}>
                             {prod.name}: ${prod.price} 
 
                             <button onClick={()=> removeProduct(prod.code)} >
@@ -78,8 +87,8 @@ const Products = ()=>{
                 </ul>
                 </>
             }
-            <h3>Total:</h3>
-            <button>Comprar</button>
+            <h3>Total: ${total}</h3>
+            <button onClick={handleBuy}>Comprar</button>
         </section>
     </>
     )
