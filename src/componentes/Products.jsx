@@ -8,32 +8,33 @@ const Products = ()=>{
     const [cart, setCart] = useState([]); //cart inicia como arreglo vacio
 
     //estado para los mensajes
-    //const [message, setMessage] = useState("");      <--------
+    const [message, setMessage] = useState("");
 
     const addToCart = (product)=>{
-        //la constante va a tener, o el valor ue se pase (porque encontro uno igual) o nada (array vacio, que seria como un false)
+        //la constante va a tener, o el valor que se pase (porque encontro uno igual) o nada (array vacio, que seria como un false)
         const exists = cart.find(el => el.code === product.code)
 
         if(exists){
-            //añadir mensaje de "producto ya existente"
+            setMessage("El producto "+ product.name +" ya está en el carrito")
             return;
         }
         //añadir mensaje de "producto agregado con exito"(???¿¿ 
-        setCart([...cart, product])//basicamente setera el carrito con todo lo que ya hay, mas el producto que paso el filtro de no estar en el carrito previamente
-
+        setCart([...cart, product])//basicamente setea el carrito con todo lo que ya hay, mas el producto que paso el filtro de no estar en el carrito previamente
+        setMessage("El producto "+ product.name +" fue agregado con éxito")
     }
 
     //lógica para eliminar un producto del cart
     const removeProduct = (code) => {
 
         const newCart = cart.filter(item => item.code !== code);
-        //el nuevo array tiene todos los prod ue ta tenia menos el que queremos
+        //el nuevo array tiene todos los prod que ya tenia menos el que queremos
 
         setCart(newCart);
-        //añadir el emnsaje de "eliminacion con exito"
+        //acá podría detallar el producto si en vez de recibir code recibiera
+        //product, después lo agrego.
+        setMessage("Producto eliminado")
 
     }
-
 
 
     //RETORNO
@@ -41,7 +42,6 @@ const Products = ()=>{
     <>
         <h2>Productos</h2>
 
-        <ProductCard product={product} onAdd={addToCart}/>
         {
             allProducts.map( (obj) => (
                 <ProductCard key={obj.code} product={obj} onAdd={addToCart} />
@@ -51,10 +51,25 @@ const Products = ()=>{
         <section>
             <h2>Carrito</h2>
             {
+                <>
+                {message && <p>{message}</p>}
+
+                
                 <ul>
-                    {cart.map()}     
-                    <button onClick={removeProduct}>Eliminar Producto</button>
+                    {cart.map( (prod) =>(
+                        <li
+                            Key={prod.code}>
+                            {prod.name}: ${prod.price} 
+
+                            <button onClick={()=> removeProduct(prod.code)} >
+                                Eliminar Producto
+                            </button>
+                        </li>
+
+                    ) )}     
+
                 </ul>
+                </>
             }
             <h3>Total:</h3>
             <button>Comprar</button>
@@ -62,7 +77,7 @@ const Products = ()=>{
     </>
     )
 
-    //hay que seguir el map de la limea 54 <-------------------------------
+    //hay que seguir el map de la linea 54 <-------------------------------
     //el total tiene q calcular el total
     //EL BOTON DE COMOPRAR TIENE QUE VACIAR EL CARRITO
 

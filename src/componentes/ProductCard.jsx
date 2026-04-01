@@ -7,12 +7,11 @@ const ProductCard = ({product, onAdd}) => {
             {product.name} 
             {"$"+product.price}
         </h1>
-        <p>Disponible: {product.isAvaiable ? "Si" : "No"}</p>
+        <p>Disponible: {product.isAvailable ? "Si" : "No"}</p>
         
         <button 
             onClick={()=>onAdd(product)}
-            disabled={!product.isAvaiable}
-            
+            disabled={!product.isAvailable}
             
         >Agregar al carrito</button>
         </>
